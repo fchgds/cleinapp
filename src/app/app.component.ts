@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet, Platform } from '@ionic/angular';
 import { StatusBar } from '@awesome-cordova-plugins/status-bar/ngx';
-import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx';
 
 @Component({
   selector: 'app-root',
@@ -9,13 +8,13 @@ import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx';
   imports: [IonApp, IonRouterOutlet]
 })
 export class AppComponent {
-  constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {
+  constructor(platform: Platform, statusBar: StatusBar) {
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
       if (platform.is('cordova')) {
+        // cordova-android hides the splash screen on its own (AutoHideSplashScreen).
         statusBar.styleDefault();
-        splashScreen.hide();
       }
     });
   }
