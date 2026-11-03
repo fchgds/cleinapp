@@ -1,0 +1,39 @@
+<ion-header>
+	<ion-toolbar>
+		<ion-buttons slot="start">
+			<ion-back-button defaultHref="/home"></ion-back-button>
+		</ion-buttons>
+		<ion-title>Login</ion-title>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<form #loginForm="ngForm" novalidate>
+		<ion-list lines="none">
+			<ion-item>
+				<ion-input [(ngModel)]="login.username" name="username" type="text" #username="ngModel" spellcheck="false" autocapitalize="off"
+					label="Correo Electrónico Administrador" labelPlacement="stacked" color="primary" required>
+				</ion-input>
+			</ion-item>
+			<ion-text color="danger" [hidden]="username.valid || submitted == false">
+				<p class="ion-padding-start">Email requerido</p>
+			</ion-text>
+
+			<ion-item>
+				<ion-input [(ngModel)]="login.password" name="password" type="password" #password="ngModel"
+					label="Contraseña" labelPlacement="stacked" color="primary" required>
+				</ion-input>
+			</ion-item>
+			<ion-text color="danger" [hidden]="password.valid || submitted == false">
+				<p class="ion-padding-start">Contraseña requerida</p>
+			</ion-text>
+		</ion-list>
+
+		<ion-row>
+			<ion-col>
+				<ion-button (click)="onLogin(loginForm)" type="submit" expand="block">Iniciar</ion-button>
+			</ion-col>
+		</ion-row>
+	</form>
+
+</ion-content>

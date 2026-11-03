@@ -1,0 +1,19 @@
+// Ionic core and recommended utility styles
+@use "@ionic/angular/css/core.css";
+@use "@ionic/angular/css/normalize.css";
+@use "@ionic/angular/css/structure.css";
+@use "@ionic/angular/css/typography.css";
+@use "@ionic/angular/css/padding.css";
+@use "@ionic/angular/css/flex-utils.css";
+@use "@ionic/angular/css/display.css";
+
+// While the QR scanner is active the native camera preview is drawn behind
+// the webview, so everything on top of it has to be transparent.
+ion-app.cameraView,
+ion-app.cameraView ion-content,
+ion-app.cameraView ion-modal,
+ion-app.cameraView ion-router-outlet {
+  --background: transparent;
+  --ion-background-color: transparent;
+  background: transparent none !important;
+}

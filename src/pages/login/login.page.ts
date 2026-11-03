@@ -1,15 +1,21 @@
 import { Component } from '@angular/core';
-import { NgForm } from '@angular/forms';
-
-import {LoadingController, NavController, ToastController} from 'ionic-angular';
+import { FormsModule, NgForm } from '@angular/forms';
+import {
+  IonBackButton, IonButton, IonButtons, IonCol, IonContent, IonHeader, IonInput, IonItem, IonList, IonRow, IonText,
+  IonTitle, IonToolbar, LoadingController, NavController, ToastController
+} from '@ionic/angular';
 
 import { AuthService } from '../../providers/auth-service';
-import {HomePage} from "../home/home";
 
 
 @Component({
   selector: 'page-user',
-  templateUrl: 'login.html'
+  templateUrl: 'login.page.html',
+  styleUrls: ['login.page.scss'],
+  imports: [
+    FormsModule, IonBackButton, IonButton, IonButtons, IonCol, IonContent, IonHeader, IonInput, IonItem, IonList,
+    IonRow, IonText, IonTitle, IonToolbar
+  ]
 })
 export class LoginPage {
   login = { username: '', password: '' };
@@ -25,18 +31,19 @@ export class LoginPage {
     this.login.password="";
   }
 
-  onLogin(form: NgForm) {
+  async onLogin(form: NgForm) {
     this.submitted = true;
 
     if (form.valid) {
-      let loading = this.loadingController.create({ content: 'Ingresando' });
-      loading.present();
+      const loading = await this.loadingController.create({ message: 'Ingresando' });
+      await loading.present();
       this.authService.loginWithEmail(this.login).then(data => {
         if (data.success == true) {
           this.authService.isLogged = true;
+          this.authService.adminId = data.data[0].admin_id;
           loading.dismiss();
           this.presentToast("Login Correcto");
-          setTimeout(() => { this.navCtrl.push(HomePage, {'id_admin':data.data[0].admin_id}); }, 2000);
+          setTimeout(() => { this.navCtrl.navigateRoot('/home'); }, 2000);
 
         } else {
           loading.dismiss();
@@ -55,17 +62,17 @@ export class LoginPage {
     }
   }
 
-  presentToast(text:string) {
-    let toast = this.toastCtrl.create({
+  async presentToast(text:string) {
+    const toast = await this.toastCtrl.create({
       message: text,
       duration: 3000,
       position: 'middle'
     });
 
-    toast.onDidDismiss(() => {
+    toast.onDidDismiss().then(() => {
       console.log('Dismissed toast');
     });
 
-    toast.present();
+    await toast.present();
   }
 }

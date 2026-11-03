@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Asistencia CLEIN
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block" shape="round" (click)="login()">
+    <ion-icon slot="start" name="log-in-outline"></ion-icon>
+    Login Administrador {{id_admin}}
+    @if (isDefined(id_admin)) {
+      <ion-icon slot="end" name="checkmark"></ion-icon>
+    }
+  </ion-button>
+
+  <ion-item>
+    <ion-select [(ngModel)]="actividadseleccionada" label="Actividad" labelPlacement="stacked"
+                placeholder="Seleccionar actividad" interface="action-sheet">
+      @for (actividad of actividades; track actividad.id) {
+        <ion-select-option [value]="actividad.id">{{actividad.titulo}}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" shape="round" (click)="scanOnclick()">
+      <ion-icon slot="start" name="qr-code-outline"></ion-icon>
+      Escanear QR
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

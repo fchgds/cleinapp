@@ -1,39 +1,30 @@
-import { Component } from '@angular/core';
-import {IonicPage, NavController, NavParams, ToastController, ViewController} from 'ionic-angular';
-import {QRScanner, QRScannerStatus} from "@ionic-native/qr-scanner";
-import {Subscription} from "rxjs";
-import {AsistenciaService} from "../../providers/asistencia-service";
-import {HomePage} from "../home/home";
+import { Component, Input } from '@angular/core';
+import {
+  IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, ModalController, ToastController
+} from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { close } from 'ionicons/icons';
+import { Subscription } from "rxjs";
+import { QRScanner, QRScannerStatus } from "../../providers/qr-scanner";
+import { AsistenciaService } from "../../providers/asistencia-service";
 
-/**
- * Generated class for the ScanQrPage page.
- *
- * See https://ionicframework.com/docs/components/#navigation for more info on
- * Ionic pages and navigation.
- */
-
-@IonicPage()
 @Component({
   selector: 'page-scan-qr',
-  templateUrl: 'scan-qr.html',
+  templateUrl: 'scan-qr.page.html',
+  styleUrls: ['scan-qr.page.scss'],
+  imports: [IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar]
 })
 export class ScanQrPage {
-  private isBackMode: boolean = true;
-  private isFlashLightOn: boolean = false;
   private scanSub: Subscription;
-  public actividad:String;
-  public id_admin:Number;
+  @Input() public actividad: number;
+  @Input() public id_admin: number;
 
-  constructor(public navCtrl: NavController,
-              public navParams: NavParams,
-              public viewController: ViewController,
+  constructor(public modalController: ModalController,
               public qrScanner: QRScanner,
               public toastCtrl: ToastController,
               private asistenciaService: AsistenciaService
   ) {
-
-    this.actividad = navParams.get('actividad');
-    this.id_admin = navParams.get('id_admin');
+    addIcons({ close });
   }
 
 
@@ -85,27 +76,28 @@ export class ScanQrPage {
 
 
   closeModal() {
-    this.viewController.dismiss();
+    this.modalController.dismiss();
   }
 
 
-  presentToast(text:string) {
-    let toast = this.toastCtrl.create({
+  async presentToast(text:string) {
+    const toast = await this.toastCtrl.create({
       message: text,
       duration: 3000,
       position: 'middle'
     });
 
-    toast.onDidDismiss(() => {
+    toast.onDidDismiss().then(() => {
       console.log('Dismissed toast');
     });
 
-    toast.present();
+    await toast.present();
   }
 
 
   ionViewWillLeave(){
-    this.qrScanner.hide(); // hide camera preview
+    this.scanSub?.unsubscribe();
+    this.qrScanner.hide().catch(() => {}); // hide camera preview
     this.hideCamera();
   }
   showCamera() {
